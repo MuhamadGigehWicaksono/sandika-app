@@ -1,0 +1,11 @@
+@props(['status'])
+
+@php
+    $varian = match (mb_strtolower(trim($status))) {
+        'diproses', 'tahan' => 'lencana-proses',
+        'selesai', 'aktif' => 'lencana-selesai',
+        default => 'lencana-netral',
+    };
+@endphp
+
+<span {{ $attributes->class(['lencana', $varian]) }}>{{ $status }}</span>
