@@ -1,9 +1,408 @@
 @import 'tailwindcss';
 
-@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
-@source '../../storage/framework/views/*.php';
+@source '../**/*.blade.php';
+@source '../**/*.js';
 
 @theme {
-    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
-        'Segoe UI Symbol', 'Noto Color Emoji';
+    --color-tinta: #201735;
+    --color-redup: #574B6A;
+    --color-ungu: #6439B1;
+    --color-ungu-tua: #4A2F96;
+    --color-ungu-muda: #EDE5F8;
+    --color-lavender: #F6F1FD;
+    --color-toska: #0B6A6A;
+    --color-mint: #C9F4ED;
+    --color-malam: #1C1839;
+    --color-garis: #E7DFF2;
+    --color-garis-input: #A79CBB;
+    --color-merah: #A12251;
+    --color-merah-muda: #FBE6EE;
+    --color-ikon-terang: #A7F0E0;
+    --color-diterima-bg: #EDE5F8;
+    --color-diterima-text: #463B5F;
+    --color-diproses-bg: #FFE7BF;
+    --color-diproses-text: #5C3A00;
+    --color-selesai-bg: #DCEEE4;
+    --color-selesai-text: #143F30;
+    --font-sans: 'Manrope', system-ui, sans-serif;
+    --font-judul: 'Space Grotesk', 'Manrope', sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+}
+
+@layer components {
+    .latar-halaman {
+        background-color: #F4F1FB;
+        background-image:
+            radial-gradient(ellipse at 0% 0%, #DCC8FF 0, transparent 48%),
+            radial-gradient(ellipse at 100% 50%, #BFF3E9 0, transparent 42%),
+            radial-gradient(ellipse at 100% 100%, #E1E2F3 0, transparent 40%);
+        background-attachment: fixed;
+    }
+
+    .latar-gelap {
+        background-color: #1C1839;
+        background-image:
+            radial-gradient(ellipse at 100% 0%, rgba(98, 74, 200, .85), transparent 48%),
+            radial-gradient(ellipse at 0% 50%, rgba(92, 40, 120, .9), transparent 48%),
+            radial-gradient(ellipse at 100% 100%, rgba(12, 112, 112, .95), transparent 48%);
+    }
+
+    .latar-promo {
+        background-color: #24183F;
+        background-image:
+            radial-gradient(ellipse at 100% 0%, rgba(98, 74, 200, .85), transparent 52%),
+            radial-gradient(ellipse at 50% 100%, rgba(12, 112, 112, .95), transparent 58%);
+    }
+
+    .kartu {
+        border: 1px solid #ECE5F6;
+        border-radius: 16px;
+        background: linear-gradient(135deg, #FFFFFF 0%, #FDFBFF 55%, #EFFCF8 100%);
+        box-shadow: 0 1px 2px rgba(32, 23, 53, .04), 0 10px 28px -16px rgba(80, 48, 152, .28);
+    }
+
+    .kartu-stat {
+        border-radius: 16px;
+        background: linear-gradient(120deg, #F3EAFF 0%, #ECE7FB 50%, #DCF7EF 100%);
+    }
+
+    .tombol,
+    .tombol-utama,
+    .tombol-gelap,
+    .tombol-garis,
+    .tombol-garis-ungu,
+    .tombol-garis-merah,
+    .tombol-kecil {
+        display: inline-flex;
+        min-height: 44px;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        border-radius: 10px;
+        padding: 0 20px;
+        font-family: var(--font-sans);
+        font-size: 15px;
+        font-weight: 700;
+        transition: background-color 150ms, border-color 150ms, color 150ms;
+    }
+
+    .tombol-utama {
+        border: 0;
+        background: linear-gradient(90deg, #6639B9 0%, #5137A5 45%, #076968 100%);
+        color: white;
+        box-shadow: 0 6px 16px -8px rgba(81, 55, 165, .6);
+    }
+
+    .tombol-utama:hover {
+        filter: brightness(1.08);
+    }
+
+    .tombol-gelap {
+        border: 0;
+        background: linear-gradient(90deg, #32205A 0%, #2B2A5E 50%, #174E59 100%);
+        color: white;
+    }
+
+    .tombol-gelap:hover {
+        filter: brightness(1.15);
+    }
+
+    .tombol-garis,
+    .tombol-garis-ungu {
+        border: 1px solid #A79CBB;
+        background: white;
+        color: #201735;
+    }
+
+    .tombol-garis-ungu {
+        color: #4A2F96;
+    }
+
+    .tombol-garis:hover,
+    .tombol-garis-ungu:hover {
+        background: #F6F1FD;
+    }
+
+    .tombol-garis-merah {
+        border: 1px solid #DCC3CF;
+        background: white;
+        color: #A12251;
+    }
+
+    .tombol-garis-merah:hover {
+        background: #FBE6EE;
+    }
+
+    .tombol-kecil {
+        min-height: 36px;
+        padding-inline: 16px;
+    }
+
+    .tombol:disabled,
+    .tombol-utama:disabled,
+    .tombol-gelap:disabled,
+    .tombol-garis:disabled,
+    .tombol-garis-ungu:disabled,
+    .tombol-garis-merah:disabled,
+    .tombol-kecil:disabled {
+        cursor: not-allowed;
+        opacity: .55;
+    }
+
+    .tautan {
+        color: #4A2F96;
+        font-weight: 700;
+    }
+
+    .tautan:hover {
+        text-decoration: underline;
+        text-underline-offset: 3px;
+    }
+
+    .label {
+        display: block;
+        color: #2E2834;
+        font-size: 14px;
+        font-weight: 600;
+    }
+
+    .isian {
+        min-height: 48px;
+        width: 100%;
+        border: 1px solid #A79CBB;
+        border-radius: 10px;
+        background: white;
+        padding: 0 14px;
+        color: #201735;
+        font: 400 16px/1.5 var(--font-sans);
+    }
+
+    .isian::placeholder {
+        color: #7D7390;
+    }
+
+    .isian:focus {
+        border-color: #6439B1;
+        outline: 2px solid #6439B1;
+        outline-offset: 2px;
+    }
+
+    .isian-galat {
+        border-color: #A12251;
+    }
+
+    .galat {
+        color: #A12251;
+        font-size: 13px;
+    }
+
+    .chip {
+        display: inline-flex;
+        min-height: 40px;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        border: 1px solid #A79CBB;
+        border-radius: 10px;
+        padding: 0 14px;
+        color: #574B6A;
+        font-size: 15px;
+        font-weight: 600;
+        cursor: pointer;
+    }
+
+    .chip-aktif,
+    .chip-radio:checked + .chip {
+        border-color: transparent;
+        background: linear-gradient(90deg, #32205A 0%, #2B2A5E 50%, #174E59 100%);
+        color: white;
+    }
+
+    .segmen {
+        display: inline-flex;
+        gap: 4px;
+        border-radius: 12px;
+        background: #EDE6F8;
+        padding: 4px;
+    }
+
+    .segmen-item,
+    .segmen-aktif,
+    .segmen-radio:checked {
+        display: inline-flex;
+        min-height: 36px;
+        align-items: center;
+        justify-content: center;
+        border-radius: 8px;
+        padding: 0 12px;
+        color: #574B6A;
+        cursor: pointer;
+    }
+
+    .segmen-aktif,
+    .segmen-radio:checked + .segmen-item {
+        background: white;
+        color: #4A2F96;
+        box-shadow: 0 1px 3px rgba(32, 23, 53, .12);
+    }
+
+    .lencana {
+        display: inline-flex;
+        align-items: center;
+        border-radius: 9999px;
+        padding: 4px 12px;
+        font-size: 13px;
+        font-weight: 700;
+    }
+
+    .lencana-netral {
+        background: #EDE5F8;
+        color: #463B5F;
+    }
+
+    .lencana-proses {
+        background: #FFE7BF;
+        color: #5C3A00;
+    }
+
+    .lencana-selesai {
+        background: #DCEEE4;
+        color: #143F30;
+    }
+
+    .lencana-galat {
+        background: #FBE6EE;
+        color: #A12251;
+    }
+
+    .pilih-status {
+        border: 0;
+        border-radius: 9999px;
+        padding: 4px 12px;
+        font: 600 12px/1.5 var(--font-sans);
+    }
+
+    .pilih-status-diterima {
+        background: #EDE5F8;
+        color: #463B5F;
+    }
+
+    .pilih-status-diproses {
+        background: #FFE7BF;
+        color: #5C3A00;
+    }
+
+    .pilih-status-selesai {
+        background: #DCEEE4;
+        color: #143F30;
+    }
+
+    .saklar {
+        position: relative;
+        display: inline-block;
+        width: 48px;
+        height: 28px;
+        border-radius: 9999px;
+        background: #B3A9C6;
+        transition: background-color 150ms;
+    }
+
+    .saklar::after {
+        position: absolute;
+        top: 4px;
+        left: 4px;
+        width: 20px;
+        height: 20px;
+        border-radius: 50%;
+        background: white;
+        content: '';
+        transition: transform 150ms;
+    }
+
+    .saklar-input:checked + .saklar {
+        background: linear-gradient(90deg, #6639B9 0%, #5137A5 45%, #076968 100%);
+    }
+
+    .saklar-input:checked + .saklar::after {
+        transform: translateX(20px);
+        box-shadow: 0 0 0 2px #0B7A76;
+    }
+
+    .avatar {
+        display: inline-flex;
+        width: 44px;
+        height: 44px;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+        border-radius: 50%;
+        background: #EFE2FC;
+        color: #4A2F96;
+        font-size: 15px;
+        font-weight: 800;
+    }
+
+    .avatar-0 { background: #EFE2FC; color: #4A2F96; }
+    .avatar-1 { background: #DCEFE5; color: #1E5A44; }
+    .avatar-2 { background: #FFE7BE; color: #6B4A12; }
+
+    .avatar-diri {
+        background: linear-gradient(90deg, #EEDFFE 0%, #D7F6F1 100%);
+        color: #4A2F96;
+    }
+
+    .alis {
+        color: #574B6A;
+        font-family: var(--font-mono);
+        font-size: 12px;
+        letter-spacing: .28em;
+        text-transform: uppercase;
+    }
+
+    .garis-aksen {
+        width: 36px;
+        height: 3px;
+        background: linear-gradient(90deg, #9C68DF 0%, #54889B 100%);
+    }
+
+    .menu-aktif {
+        background: linear-gradient(90deg, #EEDFFE 0%, #D7F6F1 100%);
+        color: #4A2F96;
+    }
+
+    .batang {
+        overflow: hidden;
+        border-radius: 9999px;
+        background: #E7DFF2;
+    }
+
+    .batang-isi {
+        height: 100%;
+        border-radius: inherit;
+        background: linear-gradient(90deg, #974DE1 0%, #5B4FBD 45%, #168981 100%);
+    }
+
+    .pesan-berhasil,
+    .pesan-galat {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        border: 1px solid;
+        border-radius: 10px;
+        padding: 12px 16px;
+        font-size: 15px;
+        font-weight: 600;
+    }
+
+    .pesan-berhasil {
+        border-color: #CFE9DC;
+        background: #DCEEE4;
+        color: #143F30;
+    }
+
+    .pesan-galat {
+        border-color: #F0C9D7;
+        background: #FBE6EE;
+        color: #A12251;
+    }
 }

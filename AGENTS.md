@@ -1,3 +1,27 @@
+# Aturan proyek
+
+## Acuan desain
+- `docs/desain/DESIGN.md` = acuan utama; gambar layar di `docs/desain/layar/*.webp`.
+- Jika berbeda, ikuti `DESIGN.md` untuk warna, ukuran, dan teks.
+
+## Kontrak data
+- Kontrak data dan nama rute: `docs/desain/FRONTEND.md`.
+
+## Teknologi
+- Laravel Blade + Tailwind v4 (Vite), JS vanilla. Tanpa paket baru.
+
+## Batas perubahan
+- Hanya ubah: `resources/views`, `resources/css`, `resources/js`, `public/images`, `routes/modul/tampilan.php`.
+
+## Hemat token
+- Baca hanya bagian `DESIGN.md` yang disebut di tugas.
+- Buka hanya gambar yang disebut.
+- Jangan baca ulang file yang sudah dibaca.
+
+## Laporan akhir tiap tugas
+- Daftar file yang dibuat/diubah + hal yang belum selesai.
+- Jangan tampilkan isi kode di laporan.
+
 <laravel-boost-guidelines>
 # Laravel Application
 
