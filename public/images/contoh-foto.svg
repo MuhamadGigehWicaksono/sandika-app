@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" role="img" aria-label="Ilustrasi wajah tersensor">
+  <defs>
+    <linearGradient id="wall" x2="0" y2="1"><stop stop-color="#dce5e2"/><stop offset="1" stop-color="#cfdcd7"/></linearGradient>
+    <pattern id="pixel" width="28" height="28" patternUnits="userSpaceOnUse">
+      <rect width="28" height="28" fill="#d49a78"/>
+      <path fill="#bf8061" d="M0 0h14v14H0zM14 14h14v14H14z"/>
+      <path fill="#e2ad8c" d="M14 0h14v14H14zM0 14h14v14H0z"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="500" fill="url(#wall)"/>
+  <rect y="390" width="800" height="110" fill="#aaa39a"/>
+  <rect x="64" y="60" width="300" height="112" rx="16" fill="#fff"/>
+  <circle cx="324" cy="90" r="10" fill="#d43850"/>
+  <rect x="88" y="135" width="250" height="13" rx="7" fill="#879a94"/>
+  <path fill="#8ebbd0" stroke="#fff" stroke-width="9" d="M90 220h210v130H90zM195 220v130M90 285h210"/>
+  <path fill="#315f8c" d="M462 500c8-108 58-154 125-154s117 46 125 154z"/>
+  <path fill="url(#pixel)" d="M526 155h150v176H526z"/>
+  <path fill="#30231f" d="M526 155h34v65h-34zM642 220h34v35h-34z"/>
+  <rect x="585" y="321" width="40" height="40" fill="#cf9473"/>
+</svg>
