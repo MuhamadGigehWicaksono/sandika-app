@@ -227,6 +227,7 @@
     }
 
     .segmen-item,
+    .segmen-item:has(:checked),
     .segmen-aktif,
     .segmen-radio:checked {
         display: inline-flex;

@@ -8,4 +8,4 @@
     };
 @endphp
 
-<span {{ $attributes->class(['lencana', $varian]) }}>{{ $status }}</span>
+<span {{ $attributes->class(['lencana', $varian]) }}>{{ \Illuminate\Support\Str::headline($status) }}</span>

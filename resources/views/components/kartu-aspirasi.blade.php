@@ -2,7 +2,7 @@
 
 @php
     $nama = data_get($a, 'nama');
-    $kategori = data_get($a, 'kategori');
+    $kategori = data_get($a, 'kategori.nama', data_get($a, 'kategori'));
     $waktu = data_get($a, 'waktu');
     $isi = data_get($a, 'isi');
     $foto = data_get($a, 'foto');
@@ -43,9 +43,12 @@
         <div class="menu-aktif flex items-center gap-3 rounded-[10px] px-4 py-3">
             <x-ikon nama="kunci" class="h-5 w-5 text-ungu-tua" />
             <p class="flex-1 text-base font-bold text-ungu-tua">Pesan sekali lihat</p>
-            <button type="button" class="tombol-utama tombol-kecil" data-buka-sekali="{{ data_get($a, 'id') }}">
-                Buka
-            </button>
+            @if (data_get($a, 'id'))
+                <form action="{{ route('aspirasi.buka', data_get($a, 'id')) }}" method="post">
+                    @csrf
+                    <button type="submit" class="tombol-utama tombol-kecil min-h-11 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ungu">Buka</button>
+                </form>
+            @endif
         </div>
     @elseif ($terbuka)
         <p class="text-base leading-relaxed text-tinta">{{ $isi }}</p>
