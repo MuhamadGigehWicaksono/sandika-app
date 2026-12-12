@@ -1,5 +1,7 @@
 <?php
 
+use App\Http\Middleware\HanyaAdmin;
+use App\Http\Middleware\PastikanAktif;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
@@ -12,7 +14,13 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
-        //
+        $middleware->alias(['admin' => HanyaAdmin::class]);
+        $middleware->appendToGroup('web', PastikanAktif::class);
+
+        $middleware->redirectGuestsTo(fn () => route('login'));
+        $middleware->redirectUsersTo(fn (Request $request) => $request->user()?->adalahAdmin()
+            ? route('admin.ringkasan')
+            : route('beranda'));
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         $exceptions->shouldRenderJsonWhen(
