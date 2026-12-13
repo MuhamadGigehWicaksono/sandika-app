@@ -38,13 +38,37 @@ php artisan key:generate
 php -r "echo base64_encode(random_bytes(32));"
 #   → salin hasilnya ke .env: CAMELLIA_KEY=hasil_tadi
 #   → atur DB_DATABASE, DB_USERNAME, DB_PASSWORD di .env
+#   → pastikan di .env: SANDIKA_PRATINJAU=false dan MAIL_MAILER=log
 php artisan migrate --seed
 php artisan serve
 ```
 
-Buka `http://localhost:8000`. Kalau halaman masuk muncul, persiapan selesai.
+Buka `http://localhost:8000`. Kalau halaman masuk muncul, persiapan selesai. Untuk mencoba, masuk dengan salah satu akun demo dari seeder:
 
-> Setiap orang membuat `CAMELLIA_KEY` **sendiri**. Jangan dibagikan di grup.
+| Peran | Identitas (NIM/NIDN atau email) | Sandi |
+|---|---|---|
+| Admin | `admin@sandika.test` | `admin12345` |
+| Mahasiswa | `30602300127` atau `rina@mhs.kampus.ac.id` | `password123` |
+| Dosen | `0612038401` atau `budi@kampus.ac.id` | `password123` |
+
+> Setiap orang membuat `CAMELLIA_KEY` **sendiri**. Jangan dibagikan di grup. Kalau kosong, halaman setelah masuk akan error karena nama samaran tidak bisa dihitung.
+
+Catatan:
+
+- **Lupa sandi:** kode verifikasi tidak dikirim ke email sungguhan saat `MAIL_MAILER=log`. Ambil kodenya dari `storage/logs/laravel.log`.
+- **Mode pratinjau:** anggota frontend yang ingin melihat tampilan dengan data contoh tanpa login bisa mengisi `SANDIKA_PRATINJAU=true`. Mode ini membuat halaman `/` terbuka tanpa login.
+- **Menjalankan tes:** `php artisan test`. Tes membaca `.env` lokalmu, jadi `SANDIKA_PRATINJAU` harus `false`. Kalau sedang `true`, jalankan `SANDIKA_PRATINJAU=false php artisan test` supaya tes halaman utama (`ExampleTest`) tidak gagal.
+
+### Kalau `migrate` gagal
+
+| Pesan | Penyebab dan solusi |
+|---|---|
+| `Table 'users' already exists` | Database masih berisi tabel lama. Jalankan `php artisan migrate:fresh --seed`. Kalau masih gagal, hapus lalu buat ulang database `sandika`, kemudian jalankan `php artisan migrate --seed`. |
+| Tabel masih bentrok setelah `migrate:fresh` | Ada *view* bernama `users`. Jalankan `php artisan migrate:fresh --drop-views --seed`. |
+
+Jangan mengimpor `sandika.sql` ke database yang akan dimigrasi. Berkas itu hanya acuan skema, dan mengimpornya akan membuat tabel bentrok dengan migrasi.
+
+Setelah menarik perubahan yang mengubah migrasi (misalnya tabel `users`), jalankan `php artisan migrate:fresh --seed` agar database lokalmu ikut berubah.
 
 ---
 
