@@ -33,6 +33,7 @@ git switch develop
 
 # 3. Jalankan proyek
 composer install
+npm install
 cp .env.example .env
 php artisan key:generate
 php -r "echo base64_encode(random_bytes(32));"
@@ -41,6 +42,9 @@ php -r "echo base64_encode(random_bytes(32));"
 #   → pastikan di .env: SANDIKA_PRATINJAU=false dan MAIL_MAILER=log
 php artisan migrate --seed
 php artisan serve
+
+#  -> buka terminal baru dan jalankan
+npm run dev
 ```
 
 Buka `http://localhost:8000`. Kalau halaman masuk muncul, persiapan selesai. Untuk mencoba, masuk dengan salah satu akun demo dari seeder:
