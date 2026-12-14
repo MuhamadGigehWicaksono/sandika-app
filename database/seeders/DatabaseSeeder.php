@@ -9,7 +9,17 @@ class DatabaseSeeder extends Seeder
 {
     public function run(): void
     {
-        // Akun demo. Ganti kata sandi admin sebelum dipakai di luar lokal.
+        // Data wajib (aman di semua environment)
+        $this->call([
+            CategorySeeder::class,
+            ForbiddenWordSeeder::class,
+        ]);
+
+        // Akun demo hanya untuk lokal/testing
+        if (! app()->environment(['local', 'testing'])) {
+            return;
+        }
+
         User::updateOrCreate(['email' => 'admin@sandika.test'], [
             'nomor_induk' => 'admin',
             'password' => env('SANDIKA_ADMIN_PASSWORD', 'admin12345'),
