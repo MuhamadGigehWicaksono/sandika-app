@@ -5,41 +5,40 @@ namespace Database\Factories;
 use App\Models\User;
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Support\Facades\Hash;
-use Illuminate\Support\Str;
 
-/**
- * @extends Factory<User>
- */
+/** @extends Factory<User> */
 class UserFactory extends Factory
 {
-    /**
-     * The current password being used by the factory.
-     */
-    protected static ?string $password;
+    protected static ?string $password = null;
 
-    /**
-     * Define the model's default state.
-     *
-     * @return array<string, mixed>
-     */
     public function definition(): array
     {
         return [
-            'name' => fake()->name(),
-            'email' => fake()->unique()->safeEmail(),
-            'email_verified_at' => now(),
-            'password' => static::$password ??= Hash::make('password'),
-            'remember_token' => Str::random(10),
+            'nomor_induk' => fake()->unique()->numerify('3060#######'),
+            'email' => fake()->unique()->userName().'@mhs.kampus.ac.id',
+            'password' => static::$password ??= Hash::make('password123'),
+            'peran' => 'mahasiswa',
+            'alias_versi' => 1,
+            'aktif' => true,
         ];
     }
 
-    /**
-     * Indicate that the model's email address should be unverified.
-     */
-    public function unverified(): static
+    public function dosen(): static
     {
-        return $this->state(fn (array $attributes) => [
-            'email_verified_at' => null,
+        return $this->state(fn () => [
+            'nomor_induk' => fake()->unique()->numerify('06120#####'),
+            'email' => fake()->unique()->userName().'@kampus.ac.id',
+            'peran' => 'dosen',
         ]);
+    }
+
+    public function admin(): static
+    {
+        return $this->state(fn () => ['nomor_induk' => 'admin', 'email' => 'admin@sandika.test', 'peran' => 'admin']);
+    }
+
+    public function nonaktif(): static
+    {
+        return $this->state(fn () => ['aktif' => false]);
     }
 }

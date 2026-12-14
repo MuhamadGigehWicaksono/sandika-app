@@ -2,23 +2,43 @@
 
 namespace App\Providers;
 
+use App\Services\Alias;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Schema;
+use Illuminate\Support\Facades\View;
 use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
 {
-    /**
-     * Register any application services.
-     */
     public function register(): void
     {
-        //
+        $this->app->singleton(Alias::class, fn () => new Alias((string) config('camellia.key')));
     }
 
-    /**
-     * Bootstrap any application services.
-     */
     public function boot(): void
     {
-        //
+        View::composer(['layouts.app', 'tulis.index', 'akun.index'], function ($view) {
+            if ($user = Auth::user()) {
+                $view->with('saya', (object) [
+                    'alias' => $user->alias(),
+                    'peran' => $user->peran,
+                    'nomor_induk' => $user->nomorIndukSamar(),
+                    'email' => $user->emailSamar(),
+                ]);
+            }
+        });
+
+        View::composer('layouts.admin', function ($view) {
+            if ($user = Auth::user()) {
+                $view->with([
+                    'admin' => $user->email,
+                    // Tabel aspirations dibuat oleh tugas Aspirasi; sebelum itu dianggap 0.
+                    'jumlahModerasi' => Schema::hasTable('aspirations')
+                        ? DB::table('aspirations')->where('moderation_status', 'ditandai')->count()
+                        : 0,
+                ]);
+            }
+        });
     }
 }
