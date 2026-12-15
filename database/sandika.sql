@@ -151,6 +151,21 @@ CREATE TABLE IF NOT EXISTS `integrity_checks` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- ----------------------------------------------------------------------------
+-- 9. Laporan Aspirasi oleh Pengguna (reporter_tag via HMAC, tanpa user_id)
+-- ----------------------------------------------------------------------------
+CREATE TABLE IF NOT EXISTS `reports` (
+  `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+  `aspiration_id` BIGINT UNSIGNED NOT NULL,
+  `reporter_tag` BINARY(32) NOT NULL,
+  `reason` VARCHAR(100) NOT NULL DEFAULT 'Dilaporkan pengguna',
+  `created_at` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `uq_reports_aspiration_reporter` (`aspiration_id`, `reporter_tag`),
+  CONSTRAINT `fk_reports_aspiration`
+    FOREIGN KEY (`aspiration_id`) REFERENCES `aspirations` (`id`) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- ----------------------------------------------------------------------------
 -- Data Awal (Kategori Default sesuai PLAN.md 5.3 & Kata Terlarang Contoh)
 -- ----------------------------------------------------------------------------
 INSERT IGNORE INTO `categories` (`slug`, `name`) VALUES

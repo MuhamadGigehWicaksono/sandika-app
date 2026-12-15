@@ -37,7 +37,12 @@ class AppServiceProvider extends ServiceProvider
                     'admin' => $user->email,
                     // Tabel aspirations dibuat oleh tugas Aspirasi; sebelum itu dianggap 0.
                     'jumlahModerasi' => Schema::hasTable('aspirations')
-                        ? DB::table('aspirations')->where('moderation_status', 'ditandai')->count()
+                        ? DB::table('aspirations')
+                            ->where('moderation_status', 'ditandai')
+                            ->when(Schema::hasTable('reports'), fn ($q) => $q->orWhereExists(
+                                fn ($sub) => $sub->selectRaw('1')->from('reports')->whereColumn('reports.aspiration_id', 'aspirations.id')
+                            ))
+                            ->count()
                         : 0,
                 ]);
             }

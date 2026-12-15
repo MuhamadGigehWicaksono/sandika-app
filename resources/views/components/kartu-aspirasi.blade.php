@@ -63,4 +63,13 @@
             <p class="text-sm font-semibold text-ungu-tua">Pesan sudah dibuka</p>
         </div>
     @endif
+
+    @if (! $sekali && ! $diri && $uuid && Route::has('aspirasi.laporkan') && auth()->check() && ! auth()->user()->adalahAdmin())
+        <footer class="flex justify-end pt-1">
+            <form action="{{ route('aspirasi.laporkan', $uuid) }}" method="post">
+                @csrf
+                <button type="submit" class="inline-flex min-h-9 cursor-pointer items-center rounded-sm px-2 text-[13px] font-semibold text-redup hover:text-merah focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ungu">Laporkan</button>
+            </form>
+        </footer>
+    @endif
 </article>

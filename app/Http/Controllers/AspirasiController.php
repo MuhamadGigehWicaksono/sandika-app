@@ -6,6 +6,7 @@ use App\Services\AspirasiGagal;
 use App\Services\AspirasiService;
 use App\Services\SekaliLihatService;
 use App\Support\PesanValidasi;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
@@ -125,6 +126,33 @@ class AspirasiController extends Controller
             'Content-Type' => 'image/png',
             'Cache-Control' => 'no-store, private',
         ]);
+    }
+
+    public function laporkan(Request $request, string $uuid, AspirasiService $layanan): RedirectResponse|JsonResponse
+    {
+        $this->hanyaPengguna($request);
+
+        $data = $request->validate([
+            'alasan' => ['nullable', 'string', 'max:100'],
+        ], PesanValidasi::PESAN, PesanValidasi::NAMA);
+
+        try {
+            $baru = $layanan->laporkan($uuid, $request->user(), $data['alasan'] ?? null);
+        } catch (AspirasiGagal $e) {
+            if ($request->expectsJson() || $request->is('api/*')) {
+                return response()->json(['message' => $e->getMessage()], $e->getCode() ?: 422);
+            }
+
+            return back()->with('galat', $e->getMessage());
+        }
+
+        $pesan = $baru ? 'Aspirasi dilaporkan untuk ditinjau admin.' : 'Aspirasi sudah pernah kamu laporkan.';
+
+        if ($request->expectsJson() || $request->is('api/*')) {
+            return response()->json(['message' => $pesan, 'dilaporkan' => true], $baru ? 201 : 200);
+        }
+
+        return back()->with('status', $pesan);
     }
 
     /** Admin hanya memantau; menulis aspirasi khusus mahasiswa dan dosen (docs/PLAN.md 4.8). */

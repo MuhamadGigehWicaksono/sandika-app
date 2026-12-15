@@ -299,6 +299,32 @@ final class AspirasiService
         return $this->dekripsiFotoPng($baris, $mk);
     }
 
+    public function laporkan(string $uuidHex, User $user, ?string $alasan = null): bool
+    {
+        $uuidBin = $this->parseUuid($uuidHex);
+
+        $baris = DB::table('aspirations')
+            ->where('uuid', $uuidBin)
+            ->first(['id', 'owner_tag', 'moderation_status', 'expires_at']);
+
+        abort_if(! $baris || $baris->moderation_status !== 'lolos', 404);
+        abort_if($baris->expires_at !== null && Carbon::parse($baris->expires_at)->isPast(), 404);
+
+        $pelapor = $user->penandaPemilik();
+
+        if (hash_equals($pelapor, $baris->owner_tag)) {
+            throw AspirasiGagal::ditolak('', 'Kamu tidak dapat melaporkan aspirasimu sendiri.');
+        }
+
+        $alasanBersih = trim((string) $alasan);
+
+        return DB::table('reports')->insertOrIgnore([
+            'aspiration_id' => $baris->id,
+            'reporter_tag' => $pelapor,
+            'reason' => $alasanBersih !== '' ? mb_substr($alasanBersih, 0, 100) : 'Dilaporkan pengguna',
+        ]) > 0;
+    }
+
     public function parseUuid(string $uuidHex): string
     {
         abort_unless(ctype_xdigit($uuidHex) && strlen($uuidHex) === 32, 404);

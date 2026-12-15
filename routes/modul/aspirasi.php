@@ -9,4 +9,6 @@ Route::middleware('auth')->group(function () {
     Route::post('/tulis', [AspirasiController::class, 'simpan'])->name('aspirasi.simpan');
     Route::get('/aspirasi/{uuid}/foto', [AspirasiController::class, 'foto'])->name('aspirasi.foto');
     Route::post('/aspirasi/{uuid}/buka', [AspirasiController::class, 'buka'])->name('aspirasi.buka');
+    Route::post('/aspirasi/{uuid}/laporkan', [AspirasiController::class, 'laporkan'])->name('aspirasi.laporkan');
+    Route::post('/api/aspirations/{uuid}/report', [AspirasiController::class, 'laporkan'])->name('api.aspirasi.report');
 });
