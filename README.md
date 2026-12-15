@@ -28,7 +28,6 @@ docs/
 ├── DESIGN.md           # Acuan visual UI/UX
 ├── FRONTEND.md         # Kontrak data, nama rute, dan komponen frontend
 ├── PANDUAN_GITHUB.md   # Alur kerja Git & panduan menjalankan proyek tim
-├── KEKURANGAN.md       # Daftar fitur yang belum selesai
 ├── aset/               # Aset desain mentah
 └── layar/              # Referensi tangkapan layar (*.webp)
 routes/
@@ -45,7 +44,10 @@ routes/
    ```
 2. Salin konfigurasi lingkungan dan buat kunci aplikasi serta kunci Camellia (32 byte base64):
    ```bash
-   cp .env.example .env
+   # Duplikat file .env.example sebagai .env atau gunakan perintah
+   copy .env.example .env    # Untuk Windows
+   cp .env.example .env      # Untuk Linux / MacOs
+   
    php artisan key:generate
    php -r "echo base64_encode(random_bytes(32)), PHP_EOL;"
    ```
