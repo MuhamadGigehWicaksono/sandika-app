@@ -57,7 +57,7 @@
             @forelse ($perluDitinjau as $butir)
                 <article @class(['py-3', 'border-b border-[#ECE5F6]' => ! $loop->last])>
                     <h3 class="text-[13px] font-bold text-[#5C3A00]">{{ data_get($butir, 'alasan') }}</h3>
-                    <p class="mt-1 text-[15px] leading-relaxed text-tinta">{{ data_get($butir, 'isi') }}</p>
+                    <p class="mt-1 wrap-anywhere text-[15px] leading-relaxed text-tinta">{{ data_get($butir, 'isi') }}</p>
                 </article>
             @empty
                 <p class="py-5 text-sm text-redup">Tidak ada aspirasi yang perlu ditinjau.</p>

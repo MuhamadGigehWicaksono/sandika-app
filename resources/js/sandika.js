@@ -431,7 +431,29 @@ const sensorFoto = () => {
     terapkan();
 };
 
+// Geser hanya pita menu agar posisi baca halaman tetap terjaga.
+const menuAdmin = () => {
+    const menu = document.querySelector('[data-menu-admin]');
+    const aktif = menu?.querySelector('[aria-current="page"]');
+
+    if (!aktif) {
+        return;
+    }
+
+    const tampilkanAktif = () => {
+        if (menu.scrollWidth > menu.clientWidth) {
+            const batas = menu.getBoundingClientRect();
+            const item = aktif.getBoundingClientRect();
+            menu.scrollLeft += item.left - batas.left - (menu.clientWidth - item.width) / 2;
+        }
+    };
+
+    new ResizeObserver(tampilkanAktif).observe(menu);
+    document.fonts.ready.then(tampilkanAktif);
+};
+
 document.addEventListener('DOMContentLoaded', () => {
+    menuAdmin();
     lihatSandi();
     labelNomor();
     kekuatanSandi();

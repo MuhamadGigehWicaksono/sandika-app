@@ -133,17 +133,28 @@ Route::get('/admin', fn () => view('admin.ringkasan', [
     'perluDitinjau' => [
         ['alasan' => 'Kata terlarang', 'isi' => 'Dosen pembimbing sering tidak hadir tanpa kabar.'],
         ['alasan' => 'Terdeteksi nama', 'isi' => 'Nilai mata kuliah saya belum keluar sejak semester lalu.'],
-        ['alasan' => 'Kata terlarang', 'isi' => 'Kantin gedung B harganya naik terus.'],
     ],
     'tanggal' => 'Rabu, 9 Desember 2026',
 ]))->name('admin.ringkasan');
 
-Route::get('/admin/aspirasi', fn () => view('admin.aspirasi', [
-    'aspirasi' => $aspirasi,
-    'hitung' => ['semua' => 10, 'diterima' => 4, 'diproses' => 3, 'selesai' => 3],
-    'status' => request()->query('status'),
-    'cari' => request()->query('cari'),
-]))->name('admin.aspirasi');
+Route::get('/admin/aspirasi', function () use ($aspirasi) {
+    $cari = request()->string('cari')->trim()->toString();
+    $status = request()->query('status');
+    if (! in_array($status, ['diterima', 'diproses', 'selesai'], true)) {
+        $status = null;
+    }
+
+    $hasil = $aspirasi->filter(fn ($a) => $cari === '' || Str::contains($a['alias'].' '.$a['kategori'], $cari, true));
+    $hitung = $hasil->countBy('status');
+    $hitung['semua'] = $hasil->count();
+
+    return view('admin.aspirasi', [
+        'aspirasi' => $status ? $hasil->where('status', $status) : $hasil,
+        'hitung' => $hitung,
+        'status' => $status,
+        'cari' => $cari,
+    ]);
+})->name('admin.aspirasi');
 
 Route::get('/admin/moderasi', fn () => view('admin.moderasi', [
     'antrean' => collect([
@@ -152,17 +163,29 @@ Route::get('/admin/moderasi', fn () => view('admin.moderasi', [
     ]),
 ]))->name('admin.moderasi');
 
-Route::get('/admin/pengguna', fn () => view('admin.pengguna', [
-    'daftarPengguna' => collect([
+Route::get('/admin/pengguna', function () {
+    $cari = request()->string('cari')->trim()->toString();
+    $peran = request()->query('peran');
+    if (! in_array($peran, ['mahasiswa', 'dosen'], true)) {
+        $peran = null;
+    }
+
+    $hasil = collect([
         ['id' => 1, 'nomor_induk' => '30602300127', 'peran' => 'mahasiswa', 'jumlah_aspirasi' => 4, 'aktif' => true],
         ['id' => 2, 'nomor_induk' => '30602300188', 'peran' => 'mahasiswa', 'jumlah_aspirasi' => 2, 'aktif' => false],
         ['id' => 3, 'nomor_induk' => '0612038401', 'peran' => 'dosen', 'jumlah_aspirasi' => 1, 'aktif' => true],
         ['id' => 4, 'nomor_induk' => '0612038477', 'peran' => 'dosen', 'jumlah_aspirasi' => 3, 'aktif' => true],
-    ]),
-    'hitung' => ['semua' => 6, 'mahasiswa' => 4, 'dosen' => 2],
-    'peran' => request()->query('peran'),
-    'cari' => request()->query('cari'),
-]))->name('admin.pengguna');
+    ])->filter(fn ($user) => str_contains($user['nomor_induk'], $cari));
+    $hitung = $hasil->countBy('peran');
+    $hitung['semua'] = $hasil->count();
+
+    return view('admin.pengguna', [
+        'daftarPengguna' => $peran ? $hasil->where('peran', $peran) : $hasil,
+        'hitung' => $hitung,
+        'peran' => $peran,
+        'cari' => $cari,
+    ]);
+})->name('admin.pengguna');
 
 Route::get('/admin/pengaturan', fn () => view('admin.pengaturan', [
     'kataTerlarang' => collect([
