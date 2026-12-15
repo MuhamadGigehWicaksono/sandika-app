@@ -13,8 +13,9 @@
             <legend class="label mb-2">Kategori</legend>
             <div class="flex flex-wrap gap-2.5">
                 @foreach ($kategori as $butir)
+                    @php($slug = data_get($butir, 'slug'))
                     <label class="relative">
-                        <input type="radio" name="kategori" value="{{ data_get($butir, 'slug') }}" class="chip-radio sr-only" @checked($loop->first) required>
+                        <input type="radio" name="kategori" value="{{ $slug }}" class="chip-radio sr-only" @checked(old('kategori') ? old('kategori') === $slug : $loop->first) required>
                         <span class="chip">{{ data_get($butir, 'nama') }}</span>
                     </label>
                 @endforeach
@@ -78,7 +79,7 @@
             <p data-foto-galat hidden class="galat mt-2"></p>
 
             @foreach (['x', 'y', 'w', 'h'] as $kunci)
-                <input type="hidden" name="sensor_{{ $kunci }}" value="{{ old('sensor_'.$kunci) }}">
+                <input type="hidden" name="sensor_{{ $kunci }}" value="">
             @endforeach
         </div>
 
