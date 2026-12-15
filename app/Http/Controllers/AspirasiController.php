@@ -76,7 +76,7 @@ class AspirasiController extends Controller
             : 'Aspirasi terkirim.');
     }
 
-    /** Admin hanya memantau; menulis aspirasi khusus mahasiswa dan dosen (PLAN.md 4.8). */
+    /** Admin hanya memantau; menulis aspirasi khusus mahasiswa dan dosen (docs/PLAN.md 4.8). */
     private function hanyaPengguna(Request $request): void
     {
         abort_if($request->user()->adalahAdmin(), 403);

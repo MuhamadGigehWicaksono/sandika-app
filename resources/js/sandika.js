@@ -307,33 +307,30 @@ const sensorFoto = () => {
     pegangan?.addEventListener('pointerdown', (peristiwa) => seret(peristiwa, 'ubah'));
 
     // Tombol panah memindahkan kotak, Shift + panah mengubah ukuran dari sudut kanan bawah.
-    kotak.addEventListener('keydown', (peristiwa) => {
-        const tombol = peristiwa.key;
+    const arahPanah = {
+        ArrowLeft: [-8, 0],
+        ArrowRight: [8, 0],
+        ArrowUp: [0, -8],
+        ArrowDown: [0, 8],
+    };
 
-        if (!['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'].includes(tombol)) {
+    kotak.addEventListener('keydown', (peristiwa) => {
+        const geser = arahPanah[peristiwa.key];
+
+        if (!geser) {
             return;
         }
 
         peristiwa.preventDefault();
 
+        const [dx, dy] = geser;
+
         if (peristiwa.shiftKey) {
-            if (tombol === 'ArrowLeft') {
-                posisi.w = batasi(posisi.w - 8, 24, kanvas.width - posisi.x);
-            } else if (tombol === 'ArrowRight') {
-                posisi.w = batasi(posisi.w + 8, 24, kanvas.width - posisi.x);
-            } else if (tombol === 'ArrowUp') {
-                posisi.h = batasi(posisi.h - 8, 24, kanvas.height - posisi.y);
-            } else {
-                posisi.h = batasi(posisi.h + 8, 24, kanvas.height - posisi.y);
-            }
-        } else if (tombol === 'ArrowLeft') {
-            posisi.x = batasi(posisi.x - 8, 0, kanvas.width - posisi.w);
-        } else if (tombol === 'ArrowRight') {
-            posisi.x = batasi(posisi.x + 8, 0, kanvas.width - posisi.w);
-        } else if (tombol === 'ArrowUp') {
-            posisi.y = batasi(posisi.y - 8, 0, kanvas.height - posisi.h);
+            posisi.w = batasi(posisi.w + dx, 24, kanvas.width - posisi.x);
+            posisi.h = batasi(posisi.h + dy, 24, kanvas.height - posisi.y);
         } else {
-            posisi.y = batasi(posisi.y + 8, 0, kanvas.height - posisi.h);
+            posisi.x = batasi(posisi.x + dx, 0, kanvas.width - posisi.w);
+            posisi.y = batasi(posisi.y + dy, 0, kanvas.height - posisi.h);
         }
 
         terapkan();

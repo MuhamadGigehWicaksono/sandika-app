@@ -11,8 +11,6 @@ public/
 ├── favicon.svg
 └── images/
     ├── logo-sandika.svg          # logo gradien (latar terang)
-    ├── logo-sandika-putih.svg    # logo putih (latar gelap)
-    ├── logo-sandika-asli.png     # file asli dari tim UI
     └── contoh-foto.svg           # foto contoh untuk mode pratinjau
 resources/
 ├── css/app.css                   # tema warna, huruf, dan class siap pakai
@@ -51,14 +49,8 @@ routes/modul/tampilan.php         # rute PRATINJAU dengan data contoh
        ],
    });
    ```
-3. Kalau `resources/js/bootstrap.js` tidak ada di proyek, hapus baris `import './bootstrap';` di `app.js`.
-4. Nyalakan mode pratinjau:
-   - `.env` → tambahkan `SANDIKA_PRATINJAU=true`
-   - `routes/web.php` → tambahkan di **baris paling bawah** (minta PM):
-     ```php
-     require __DIR__.'/modul/tampilan.php';
-     ```
-5. Jalankan:
+3. Mode pratinjau sudah terpasang di `routes/web.php` lewat `config('app.pratinjau')`. Nyalakan dengan mengisi `SANDIKA_PRATINJAU=true` di `.env`.
+4. Jalankan:
    ```bash
    npm install
    npm run dev

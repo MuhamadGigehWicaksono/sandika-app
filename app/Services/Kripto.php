@@ -7,7 +7,7 @@ use RuntimeException;
 
 /**
  * Kripto aspirasi: Camellia-256-CTR + HMAC-SHA256 (encrypt-then-MAC), kunci per pesan.
- * Rancangan: PLAN.md bagian 6 dan Lampiran A.
+ * Rancangan: docs/PLAN.md bagian 6 dan Lampiran A.
  */
 final class Kripto
 {

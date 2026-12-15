@@ -1,15 +1,16 @@
 @props(['a', 'terbuka' => false])
 
 @php
-    $nama = data_get($a, 'nama');
+    $nama = data_get($a, 'alias', data_get($a, 'nama', ''));
     $kategori = data_get($a, 'kategori.nama', data_get($a, 'kategori'));
     $waktu = data_get($a, 'waktu');
     $isi = data_get($a, 'isi');
-    $foto = data_get($a, 'foto');
+    $foto = data_get($a, 'foto_url', data_get($a, 'foto'));
     $status = data_get($a, 'status');
     $sekali = (bool) data_get($a, 'sekali_lihat', false);
-    $dibuka = (bool) data_get($a, 'dibuka', false);
-    $diri = (bool) data_get($a, 'diri', false);
+    $dibuka = (bool) data_get($a, 'sudah_dibuka', data_get($a, 'dibuka', false));
+    $diri = (bool) data_get($a, 'milik_saya', data_get($a, 'diri', false));
+    $uuid = data_get($a, 'uuid', data_get($a, 'id'));
 @endphp
 
 <article {{ $attributes->class(['kartu', 'space-y-4', 'p-4 sm:p-6']) }}>
@@ -39,20 +40,20 @@
                 Pesan sekali lihatmu · {{ $dibuka ? 'sudah dibuka' : 'belum dibuka' }}
             </p>
         </div>
+    @elseif ($terbuka)
+        <p class="text-base leading-relaxed text-tinta">{{ $isi }}</p>
+        <p class="text-[13px] text-redup">Pesan ini sudah dihapus dan tidak bisa dibuka lagi.</p>
     @elseif (! $dibuka)
         <div class="menu-aktif flex items-center gap-3 rounded-[10px] px-4 py-3">
             <x-ikon nama="kunci" class="h-5 w-5 text-ungu-tua" />
             <p class="flex-1 text-base font-bold text-ungu-tua">Pesan sekali lihat</p>
-            @if (data_get($a, 'id'))
-                <form action="{{ route('aspirasi.buka', data_get($a, 'id')) }}" method="post">
+            @if ($uuid)
+                <form action="{{ route('aspirasi.buka', $uuid) }}" method="post">
                     @csrf
                     <button type="submit" class="tombol-utama tombol-kecil min-h-11 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ungu">Buka</button>
                 </form>
             @endif
         </div>
-    @elseif ($terbuka)
-        <p class="text-base leading-relaxed text-tinta">{{ $isi }}</p>
-        <p class="text-[13px] text-redup">Pesan ini sudah dihapus dan tidak bisa dibuka lagi.</p>
     @else
         <div class="rounded-[10px] bg-ungu-muda px-4 py-3">
             <p class="text-sm font-semibold text-ungu-tua">Pesan sudah dibuka</p>

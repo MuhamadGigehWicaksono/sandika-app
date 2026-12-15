@@ -1,7 +1,7 @@
 @props(['status'])
 
 @php
-    $varian = match (mb_strtolower(trim($status))) {
+    $varian = match (mb_strtolower(trim((string) $status))) {
         'diproses', 'tahan' => 'lencana-proses',
         'selesai', 'aktif' => 'lencana-selesai',
         default => 'lencana-netral',

@@ -7,7 +7,7 @@ use InvalidArgumentException;
 
 /**
  * Pengolahan citra: baca, perkecil, sensor, bidang RGB.
- * Rancangan: PLAN.md bagian 7 dan Lampiran B. Metode analisis (histogram, entropi, dst.)
+ * Rancangan: docs/PLAN.md bagian 7 dan Lampiran B. Metode analisis (histogram, entropi, dst.)
  * untuk Lab Camellia ditambahkan oleh tugas PCD.
  */
 final class Citra

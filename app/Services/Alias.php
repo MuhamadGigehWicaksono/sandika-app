@@ -14,10 +14,11 @@ final class Alias
         'Bangau', 'Elang', 'Pipit', 'Rajawali', 'Kutilang', 'Camar', 'Merpati', 'Jalak',
         'Gelatik', 'Prenjak', 'Cendrawasih', 'Kasuari', 'Punai', 'Walet', 'Kakatua', 'Nuri',
         'Alap', 'Betet', 'Cucak', 'Derkuku', 'Enggang', 'Flamingo', 'Garuda', 'Hantu',
-        'Ibis', 'Jalak', 'Kenari', 'Layang', 'Murai', 'Nektar', 'Pelikan', 'Puyuh',
+        'Ibis', 'Tekukur', 'Kenari', 'Layang', 'Murai', 'Nektar', 'Pelikan', 'Puyuh',
     ];
 
     private readonly string $kunciAlias;
+
     private readonly string $kunciPemilik;
 
     public function __construct(string $kunciInduk)

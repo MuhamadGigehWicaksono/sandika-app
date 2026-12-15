@@ -16,9 +16,9 @@
 
         <nav aria-label="Aspirasi" class="segmen grid min-h-11 grid-cols-2">
             <a href="{{ request()->fullUrlWithQuery(['tab' => null]) }}" @if ($tabAktif !== 'saya') aria-current="page" @endif
-               @class(['segmen-item min-h-11 px-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ungu', 'bg-white text-ungu-tua shadow-sm' => $tabAktif !== 'saya'])>Semua</a>
+               @class(['segmen-item min-h-11 px-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ungu', 'segmen-aktif' => $tabAktif !== 'saya'])>Semua</a>
             <a href="{{ request()->fullUrlWithQuery(['tab' => 'saya']) }}" @if ($tabAktif === 'saya') aria-current="page" @endif
-               @class(['segmen-item min-h-11 px-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ungu', 'bg-white text-ungu-tua shadow-sm' => $tabAktif === 'saya'])>Milik saya</a>
+               @class(['segmen-item min-h-11 px-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ungu', 'segmen-aktif' => $tabAktif === 'saya'])>Milik saya</a>
         </nav>
     </div>
 
@@ -52,27 +52,13 @@
             @if ($semuaAspirasi->isEmpty() && ! $aspirasiDibuka)
                 <section class="kartu p-6 text-center sm:p-8" aria-labelledby="feed-kosong">
                     <h2 id="feed-kosong" class="font-judul text-xl font-bold text-tinta">Belum ada aspirasi</h2>
-                    <a href="{{ route('tulis') }}" class="tombol-utama mt-4 inline-flex min-h-11 items-center focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ungu">Tulis aspirasi</a>
+                    <a href="{{ route('tulis') }}" class="tombol tombol-utama mt-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ungu">Tulis aspirasi</a>
                 </section>
             @else
                 <div class="space-y-4">
                     @foreach ($aspirasi as $butirAspirasi)
                         @continue($sekaliLihat && data_get($butirAspirasi, 'uuid') === data_get($sekaliLihat, 'uuid'))
-                        @php
-                            $kartu = [
-                                'nama' => data_get($butirAspirasi, 'alias'),
-                                'kategori' => data_get($butirAspirasi, 'kategori'),
-                                'waktu' => data_get($butirAspirasi, 'waktu'),
-                                'status' => data_get($butirAspirasi, 'status'),
-                                'isi' => data_get($butirAspirasi, 'sekali_lihat') ? null : data_get($butirAspirasi, 'isi'),
-                                'foto' => data_get($butirAspirasi, 'foto_url'),
-                                'sekali_lihat' => data_get($butirAspirasi, 'sekali_lihat'),
-                                'dibuka' => data_get($butirAspirasi, 'sudah_dibuka'),
-                                'diri' => data_get($butirAspirasi, 'milik_saya'),
-                                'id' => data_get($butirAspirasi, 'uuid'),
-                            ];
-                        @endphp
-                        <x-kartu-aspirasi :a="$kartu" />
+                        <x-kartu-aspirasi :a="$butirAspirasi" />
                     @endforeach
                 </div>
 

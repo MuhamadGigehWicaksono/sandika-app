@@ -2,13 +2,14 @@
 
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\View;
+use Illuminate\Support\Str;
 
 /*
 | Rute PRATINJAU SANDIKA.
 | Data contoh, tanpa database. Nyalakan dengan SANDIKA_PRATINJAU=true.
 */
 
-if (! filter_var(env('SANDIKA_PRATINJAU', false), FILTER_VALIDATE_BOOL)) {
+if (! config('app.pratinjau')) {
     return;
 }
 
@@ -95,12 +96,17 @@ View::share('jumlahModerasi', 2);
 // Halaman umum
 Route::get('/', function () use ($aspirasi, $kategori) {
     $tab = request()->query('tab', 'semua');
+    $kategoriAktif = request()->query('kategori');
+    $hasil = $aspirasi
+        ->when($tab === 'saya', fn ($daftar) => $daftar->filter(fn ($a) => $a['milik_saya']))
+        ->when($kategoriAktif, fn ($daftar) => $daftar->filter(fn ($a) => Str::slug($a['kategori']) === $kategoriAktif))
+        ->values();
 
     return view('beranda.index', [
-        'aspirasi' => $tab === 'saya' ? $aspirasi->filter(fn ($a) => $a['milik_saya'])->values() : $aspirasi,
+        'aspirasi' => $hasil,
         'kategori' => $kategori,
         'tab' => $tab,
-        'kategoriAktif' => request()->query('kategori'),
+        'kategoriAktif' => $kategoriAktif,
     ]);
 })->name('beranda');
 

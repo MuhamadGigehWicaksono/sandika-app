@@ -5,7 +5,7 @@ namespace App\Services;
 use Illuminate\Support\Facades\DB;
 
 /**
- * Moderasi teks sebelum enkripsi (PLAN.md bagian 11).
+ * Moderasi teks sebelum enkripsi (docs/PLAN.md bagian 11).
  *
  * 1. Identitas (email, telepon, NIM/NIDN, "Pak/Bu + Nama") dicek pada teks asli -> ditandai.
  * 2. Kata terlarang dicocokkan sebagai kata utuh pada salinan ternormalisasi

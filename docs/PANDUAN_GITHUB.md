@@ -70,7 +70,7 @@ Catatan:
 | `Table 'users' already exists` | Database masih berisi tabel lama. Jalankan `php artisan migrate:fresh --seed`. Kalau masih gagal, hapus lalu buat ulang database `sandika`, kemudian jalankan `php artisan migrate --seed`. |
 | Tabel masih bentrok setelah `migrate:fresh` | Ada *view* bernama `users`. Jalankan `php artisan migrate:fresh --drop-views --seed`. |
 
-Jangan mengimpor `sandika.sql` ke database yang akan dimigrasi. Berkas itu hanya acuan skema, dan mengimpornya akan membuat tabel bentrok dengan migrasi.
+Jangan mengimpor `database/sandika.sql` ke database yang akan dimigrasi. Berkas itu hanya acuan skema, dan mengimpornya akan membuat tabel bentrok dengan migrasi.
 
 Setelah menarik perubahan yang mengubah migrasi (misalnya tabel `users`), jalankan `php artisan migrate:fresh --seed` agar database lokalmu ikut berubah.
 

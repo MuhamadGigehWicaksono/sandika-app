@@ -2,16 +2,16 @@
 
 /*
  * RUTE SEMENTARA: supaya login punya tujuan. Hapus tiap rute di sini saat fitur aslinya
- * (aspirasi, admin) dibuat, dengan nama rute yang sama seperti di route.md.
+ * (aspirasi, admin) dibuat, dengan nama rute yang sama seperti di docs/FRONTEND.md.
  */
 
 use Illuminate\Support\Facades\Route;
 
 $kategori = collect([
-    ['id' => 1, 'nama' => 'Fasilitas'],
-    ['id' => 2, 'nama' => 'Akademik'],
-    ['id' => 3, 'nama' => 'Hubungan dosen-mahasiswa'],
-    ['id' => 4, 'nama' => 'Kesejahteraan diri'],
+    ['slug' => 'akademik', 'nama' => 'Akademik'],
+    ['slug' => 'fasilitas', 'nama' => 'Fasilitas'],
+    ['slug' => 'hubungan-dosen-mahasiswa', 'nama' => 'Hubungan dosen-mahasiswa'],
+    ['slug' => 'kesejahteraan-diri', 'nama' => 'Kesejahteraan diri'],
 ]);
 
 Route::middleware('auth')->group(function () use ($kategori) {
