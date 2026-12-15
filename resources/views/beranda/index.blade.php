@@ -7,7 +7,12 @@
         $tabAktif = $tab ?? request()->query('tab', 'semua');
         $kategoriAktif = $kategoriAktif ?? request()->query('kategori');
         $sekaliLihat = session('sekali_lihat');
-        $semuaAspirasi = $aspirasi instanceof \Illuminate\Contracts\Pagination\AbstractPaginator ? $aspirasi->getCollection() : collect($aspirasi);
+
+        // PERBAIKAN: pakai Contracts\Pagination\Paginator + items(),
+        // bukan Contracts\Pagination\AbstractPaginator (tidak ada).
+        $semuaAspirasi = $aspirasi instanceof \Illuminate\Contracts\Pagination\Paginator
+            ? collect($aspirasi->items())
+            : collect($aspirasi);
 
         $keArray = static fn ($nilai): array => match (true) {
             is_array($nilai) => $nilai,
@@ -68,7 +73,7 @@
                 </section>
             @else
                 <div class="space-y-4">
-                    @foreach ($aspirasi as $butirAspirasi)
+                    @foreach ($semuaAspirasi as $butirAspirasi)
                         @continue($sekaliLihat && data_get($butirAspirasi, 'uuid') === data_get($sekaliLihat, 'uuid'))
                         <x-kartu-aspirasi :a="$butirAspirasi" />
                     @endforeach
