@@ -4,33 +4,15 @@ namespace App\Http\Controllers;
 
 use App\Services\AspirasiGagal;
 use App\Services\AspirasiService;
-use App\Services\SekaliLihatService;
 use App\Support\PesanValidasi;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
-use Illuminate\Http\Response;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
 use Illuminate\View\View;
-use RuntimeException;
-use Symfony\Component\HttpKernel\Exception\HttpExceptionInterface;
 
 class AspirasiController extends Controller
 {
-    public function beranda(Request $request, AspirasiService $layanan): View
-    {
-        $tab = $request->query('tab') === 'saya' ? 'saya' : 'semua';
-        $kategoriAktif = $request->query('kategori');
-        $kategoriAktif = is_string($kategoriAktif) && $kategoriAktif !== '' ? $kategoriAktif : null;
-
-        return view('beranda.index', [
-            'aspirasi' => $layanan->feed($request->user(), $tab, $kategoriAktif),
-            'kategori' => DB::table('categories')->orderBy('id')->get(['slug', 'name as nama']),
-            'tab' => $tab,
-            'kategoriAktif' => $kategoriAktif,
-        ]);
-    }
-
     public function tulis(Request $request): View
     {
         $this->hanyaPengguna($request);
@@ -92,39 +74,6 @@ class AspirasiController extends Controller
         return redirect()->route('beranda')->with('status', $hasil['ditandai']
             ? 'Aspirasi terkirim. Admin akan meninjaunya sebelum tampil.'
             : 'Aspirasi terkirim.');
-    }
-
-    public function buka(Request $request, string $uuid, SekaliLihatService $layanan): RedirectResponse
-    {
-        $this->hanyaPengguna($request);
-
-        try {
-            $terbuka = $layanan->buka($uuid);
-        } catch (AspirasiGagal $e) {
-            if ($e->getCode() === 404) {
-                abort(404);
-            }
-
-            return redirect()->route('beranda')->with('galat', $e->getMessage());
-        }
-
-        return redirect()->route('beranda')->with('sekali_lihat', $terbuka);
-    }
-
-    public function foto(Request $request, string $uuid, AspirasiService $layanan): Response
-    {
-        try {
-            $png = $layanan->ambilFotoPng($uuid, $request->user());
-        } catch (HttpExceptionInterface $e) {
-            throw $e;
-        } catch (RuntimeException) {
-            abort(500, 'Data foto rusak atau diubah.');
-        }
-
-        return response($png, 200, [
-            'Content-Type' => 'image/png',
-            'Cache-Control' => 'no-store, private',
-        ]);
     }
 
     /** Admin hanya memantau; menulis aspirasi khusus mahasiswa dan dosen (docs/PLAN.md 4.8). */

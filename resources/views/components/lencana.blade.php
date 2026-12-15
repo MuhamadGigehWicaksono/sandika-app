@@ -2,7 +2,7 @@
 
 @php
     $varian = match (mb_strtolower(trim((string) $status))) {
-        'diproses', 'tahan', 'menunggu tinjauan' => 'lencana-proses',
+        'diproses', 'tahan' => 'lencana-proses',
         'selesai', 'aktif' => 'lencana-selesai',
         default => 'lencana-netral',
     };

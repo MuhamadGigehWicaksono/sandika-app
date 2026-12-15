@@ -42,10 +42,6 @@
         </div>
     @elseif ($terbuka)
         <p class="text-base leading-relaxed text-tinta">{{ $isi }}</p>
-        @if ($foto)
-            <img src="{{ $foto }}" alt="Foto aspirasi" loading="lazy"
-                 class="aspect-[8/5] w-full rounded-xl object-cover">
-        @endif
         <p class="text-[13px] text-redup">Pesan ini sudah dihapus dan tidak bisa dibuka lagi.</p>
     @elseif (! $dibuka)
         <div class="menu-aktif flex items-center gap-3 rounded-[10px] px-4 py-3">

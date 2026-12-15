@@ -21,19 +21,4 @@ final class AspirasiGagal extends RuntimeException
     {
         return new self("Kamu sudah mengirim {$batas} aspirasi dalam satu jam terakhir. Coba lagi nanti.", '', 429);
     }
-
-    public static function sudahDibuka(): self
-    {
-        return new self('Pesan sudah tidak tersedia.', '', 410);
-    }
-
-    public static function tidakDitemukan(): self
-    {
-        return new self('Aspirasi tidak ditemukan.', '', 404);
-    }
-
-    public static function rusak(): self
-    {
-        return new self('Pesan ini rusak atau diubah, jadi tidak bisa dibuka.', '', 422);
-    }
 }
