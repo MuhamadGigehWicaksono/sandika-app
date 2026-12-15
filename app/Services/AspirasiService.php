@@ -10,7 +10,7 @@ use InvalidArgumentException;
 use Throwable;
 
 /**
- * Alur kirim aspirasi (PLAN.md 8.3): batas kirim -> moderasi -> foto (PCD) -> enkripsi (Camellia)
+ * Alur kirim aspirasi (docs/PLAN.md 8.3): batas kirim -> moderasi -> foto (PCD) -> enkripsi (Camellia)
  * -> simpan berkas foto -> transaksi database. Plaintext tidak pernah ditulis ke database, berkas, maupun log.
  */
 final class AspirasiService
