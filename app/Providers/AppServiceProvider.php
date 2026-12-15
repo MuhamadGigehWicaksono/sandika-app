@@ -3,6 +3,7 @@
 namespace App\Providers;
 
 use App\Services\Alias;
+use App\Services\Kripto;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
@@ -14,6 +15,7 @@ class AppServiceProvider extends ServiceProvider
     public function register(): void
     {
         $this->app->singleton(Alias::class, fn () => new Alias((string) config('camellia.key')));
+        $this->app->singleton(Kripto::class, fn () => new Kripto((string) config('camellia.key')));
     }
 
     public function boot(): void

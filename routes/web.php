@@ -6,5 +6,6 @@ require __DIR__.'/modul/tampilan.php';
 
 if (! filter_var(env('SANDIKA_PRATINJAU', false), FILTER_VALIDATE_BOOL)) {
     require __DIR__.'/modul/auth.php';
+    require __DIR__.'/modul/aspirasi.php';
     require __DIR__.'/modul/sementara.php';
 }

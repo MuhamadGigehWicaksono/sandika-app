@@ -18,6 +18,11 @@ final class PesanValidasi
         'digits_between' => ':attribute harus berupa angka :min sampai :max digit.',
         'different' => 'Kata sandi baru harus berbeda dari yang lama.',
         'current_password' => 'Kata sandi saat ini salah.',
+        'exists' => ':attribute tidak valid.',
+        'file' => ':attribute harus berupa berkas.',
+        'numeric' => ':attribute harus berupa angka.',
+        'between.numeric' => ':attribute harus antara :min dan :max.',
+        'boolean' => ':attribute tidak valid.',
     ];
 
     public const NAMA = [
@@ -28,5 +33,14 @@ final class PesanValidasi
         'sandi_lama' => 'Kata sandi saat ini',
         'peran' => 'Peran',
         'kode' => 'Kode verifikasi',
+        'kategori' => 'Kategori',
+        'isi' => 'Aspirasi',
+        'foto' => 'Foto',
+        'sensor' => 'Sensor wajah',
+        'sensor_x' => 'Area sensor',
+        'sensor_y' => 'Area sensor',
+        'sensor_w' => 'Area sensor',
+        'sensor_h' => 'Area sensor',
+        'sekali_lihat' => 'Sekali lihat',
     ];
 }
