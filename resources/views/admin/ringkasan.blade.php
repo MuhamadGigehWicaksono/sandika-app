@@ -37,8 +37,8 @@
                                 <span class="min-w-0 break-words">{{ data_get($baris, 'nama') }}</span>
                                 <span class="shrink-0 font-bold tabular-nums">{{ $jumlah }}</span>
                             </div>
-                            <div class="h-2 overflow-hidden rounded-full bg-ungu-muda" role="progressbar" aria-label="{{ data_get($baris, 'nama') }}" aria-valuemin="0" aria-valuemax="{{ $terbesar }}" aria-valuenow="{{ $jumlah }}">
-                                <div class="h-full rounded-full bg-[linear-gradient(90deg,#974DE1_0%,#5B4FBD_45%,#168981_100%)]" style="width: {{ min(100, $jumlah / $terbesar * 100) }}%"></div>
+                            <div class="batang h-2" role="progressbar" aria-label="{{ data_get($baris, 'nama') }}" aria-valuemin="0" aria-valuemax="{{ $terbesar }}" aria-valuenow="{{ $jumlah }}">
+                                <div class="batang-isi" style="width: {{ min(100, $jumlah / $terbesar * 100) }}%"></div>
                             </div>
                         </li>
                     @endforeach

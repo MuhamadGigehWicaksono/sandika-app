@@ -47,13 +47,6 @@
             radial-gradient(ellipse at 100% 100%, rgba(12, 112, 112, .95), transparent 48%);
     }
 
-    .latar-promo {
-        background-color: #24183F;
-        background-image:
-            radial-gradient(ellipse at 100% 0%, rgba(98, 74, 200, .85), transparent 52%),
-            radial-gradient(ellipse at 50% 100%, rgba(12, 112, 112, .95), transparent 58%);
-    }
-
     .kartu {
         border: 1px solid #ECE5F6;
         border-radius: 16px;
@@ -70,7 +63,6 @@
     .tombol-utama,
     .tombol-gelap,
     .tombol-garis,
-    .tombol-garis-ungu,
     .tombol-garis-merah,
     .tombol-kecil {
         display: inline-flex;
@@ -107,19 +99,13 @@
         filter: brightness(1.15);
     }
 
-    .tombol-garis,
-    .tombol-garis-ungu {
+    .tombol-garis {
         border: 1px solid #A79CBB;
         background: white;
         color: #201735;
     }
 
-    .tombol-garis-ungu {
-        color: #4A2F96;
-    }
-
-    .tombol-garis:hover,
-    .tombol-garis-ungu:hover {
+    .tombol-garis:hover {
         background: #F6F1FD;
     }
 
@@ -142,7 +128,6 @@
     .tombol-utama:disabled,
     .tombol-gelap:disabled,
     .tombol-garis:disabled,
-    .tombol-garis-ungu:disabled,
     .tombol-garis-merah:disabled,
     .tombol-kecil:disabled {
         cursor: not-allowed;
@@ -227,9 +212,7 @@
     }
 
     .segmen-item,
-    .segmen-item:has(:checked),
-    .segmen-aktif,
-    .segmen-radio:checked {
+    .segmen-aktif {
         display: inline-flex;
         min-height: 36px;
         align-items: center;
@@ -240,8 +223,7 @@
         cursor: pointer;
     }
 
-    .segmen-aktif,
-    .segmen-radio:checked + .segmen-item {
+    .segmen-aktif {
         background: white;
         color: #4A2F96;
         box-shadow: 0 1px 3px rgba(32, 23, 53, .12);
@@ -267,33 +249,6 @@
     }
 
     .lencana-selesai {
-        background: #DCEEE4;
-        color: #143F30;
-    }
-
-    .lencana-galat {
-        background: #FBE6EE;
-        color: #A12251;
-    }
-
-    .pilih-status {
-        border: 0;
-        border-radius: 9999px;
-        padding: 4px 12px;
-        font: 600 12px/1.5 var(--font-sans);
-    }
-
-    .pilih-status-diterima {
-        background: #EDE5F8;
-        color: #463B5F;
-    }
-
-    .pilih-status-diproses {
-        background: #FFE7BF;
-        color: #5C3A00;
-    }
-
-    .pilih-status-selesai {
         background: #DCEEE4;
         color: #143F30;
     }
