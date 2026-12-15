@@ -22,8 +22,6 @@ Route::middleware('auth')->group(function () use ($kategori) {
         'kategoriAktif' => request()->query('kategori'),
     ]))->name('beranda');
 
-    Route::get('/tulis', fn () => view('tulis.index', ['kategori' => $kategori]))->name('tulis');
-    Route::post('/tulis', fn () => back()->with('galat', 'Fitur kirim aspirasi belum tersedia.'))->name('aspirasi.simpan');
     Route::post('/aspirasi/{uuid}/buka', fn () => back()->with('galat', 'Fitur buka aspirasi belum tersedia.'))->name('aspirasi.buka');
 });
 
