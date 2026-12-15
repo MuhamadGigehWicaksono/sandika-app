@@ -12,6 +12,9 @@ class HanyaAdmin
     {
         abort_unless($request->user()?->adalahAdmin(), 403);
 
-        return $next($request);
+        $response = $next($request);
+        $response->headers->set('Cache-Control', 'private, no-store');
+
+        return $response;
     }
 }

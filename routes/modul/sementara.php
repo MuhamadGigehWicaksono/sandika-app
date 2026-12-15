@@ -5,6 +5,7 @@
  * (aspirasi, admin) dibuat, dengan nama rute yang sama seperti di docs/FRONTEND.md.
  */
 
+use App\Http\Controllers\PanelAdminController;
 use Illuminate\Support\Facades\Route;
 
 $kategori = collect([
@@ -25,15 +26,10 @@ Route::middleware('auth')->group(function () use ($kategori) {
     Route::post('/aspirasi/{uuid}/buka', fn () => back()->with('galat', 'Fitur buka aspirasi belum tersedia.'))->name('aspirasi.buka');
 });
 
-Route::middleware(['auth', 'admin'])->prefix('admin')->group(function () {
-    Route::get('/', fn () => view('admin.ringkasan', [
-        'statistik' => ['masuk_hari_ini' => 0, 'belum_ditangani' => 0, 'diproses' => 0, 'selesai' => 0],
-        'perKategori' => [],
-        'perluDitinjau' => [],
-        'tanggal' => now()->translatedFormat('l, j F Y'),
-    ]))->name('admin.ringkasan');
-
-    foreach (['aspirasi', 'moderasi', 'pengguna', 'pengaturan'] as $nama) {
-        Route::redirect('/'.$nama, '/admin')->name('admin.'.$nama);
-    }
+Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->controller(PanelAdminController::class)->group(function () {
+    Route::get('/', 'ringkasan')->name('ringkasan');
+    Route::get('/aspirasi', 'aspirasi')->name('aspirasi');
+    Route::get('/moderasi', 'moderasi')->name('moderasi');
+    Route::get('/pengguna', 'pengguna')->name('pengguna');
+    Route::get('/pengaturan', 'pengaturan')->name('pengaturan');
 });

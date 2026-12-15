@@ -9,37 +9,41 @@
         <section class="kartu p-5 sm:p-6" aria-labelledby="judul-kata">
             <h2 id="judul-kata" class="mb-4 font-judul text-xl font-semibold text-tinta">Kata terlarang</h2>
 
-            <form action="{{ route('admin.kata.simpan') }}" method="post" class="mb-4 flex flex-col gap-3 sm:flex-row">
-                @csrf
-                <div class="flex-1">
-                    <label for="kata" class="sr-only">Kata baru</label>
-                    <input id="kata" name="kata" type="text" placeholder="Kata baru" class="isian w-full" required>
-                </div>
-                <div>
-                    <label for="tindakan" class="sr-only">Tindakan</label>
-                    <select id="tindakan" name="tindakan" class="isian w-full sm:w-40">
-                        <option value="tahan">Tahan</option>
-                        <option value="sensor">Sensor</option>
-                    </select>
-                </div>
-                <button type="submit" class="tombol tombol-utama sm:w-32">Tambah</button>
-            </form>
+            @if (Route::has('admin.kata.simpan'))
+                <form action="{{ route('admin.kata.simpan') }}" method="post" class="mb-4 flex flex-col gap-3 sm:flex-row">
+                    @csrf
+                    <div class="flex-1">
+                        <label for="kata" class="sr-only">Kata baru</label>
+                        <input id="kata" name="kata" type="text" placeholder="Kata baru" class="isian w-full" required>
+                    </div>
+                    <div>
+                        <label for="tindakan" class="sr-only">Tindakan</label>
+                        <select id="tindakan" name="tindakan" class="isian w-full sm:w-40">
+                            <option value="tahan">Tahan</option>
+                            <option value="sensor">Sensor</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="tombol tombol-utama sm:w-32">Tambah</button>
+                </form>
+            @endif
 
             <ul>
                 @forelse ($kataTerlarang as $baris)
                     <li class="flex items-center justify-between gap-3 border-t border-[#ECE5F6] py-3 first:border-0">
-                        <span class="font-mono text-[13px] text-tinta">{{ data_get($baris, 'kata') }}</span>
+                        <span class="font-mono text-[13px] wrap-anywhere text-tinta">{{ data_get($baris, 'kata') }}</span>
                         <div class="flex items-center gap-3">
                             @if (data_get($baris, 'tindakan') === 'tahan')
                                 <span class="lencana lencana-proses">Tahan</span>
                             @else
                                 <span class="lencana bg-ungu-muda text-redup">Sensor</span>
                             @endif
-                            <form action="{{ route('admin.kata.hapus', data_get($baris, 'id')) }}" method="post">
-                                @csrf
-                                @method('DELETE')
-                                <button type="submit" class="inline-flex min-h-11 items-center text-sm font-bold text-merah">Hapus</button>
-                            </form>
+                            @if (Route::has('admin.kata.hapus'))
+                                <form action="{{ route('admin.kata.hapus', data_get($baris, 'id')) }}" method="post">
+                                    @csrf
+                                    @method('DELETE')
+                                    <button type="submit" class="inline-flex min-h-11 items-center text-sm font-bold text-merah">Hapus</button>
+                                </form>
+                            @endif
                         </div>
                     </li>
                 @empty
@@ -51,7 +55,9 @@
         <section class="kartu p-5 sm:p-6" aria-labelledby="judul-keamanan">
             <div class="mb-4 flex flex-wrap items-center justify-between gap-2">
                 <h2 id="judul-keamanan" class="font-judul text-xl font-semibold text-tinta">Keamanan</h2>
-                @if (data_get($keamanan, 'utuh'))
+                @if (data_get($keamanan, 'utuh') === null)
+                    <span class="lencana lencana-netral">Belum diperiksa</span>
+                @elseif (data_get($keamanan, 'utuh'))
                     <span class="lencana lencana-selesai">Semua utuh</span>
                 @else
                     <span class="lencana bg-merah-muda text-merah">Ada data rusak</span>
@@ -81,15 +87,19 @@
                 </div>
             </dl>
 
-            <div class="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2">
-                <form action="{{ route('admin.integritas') }}" method="post">
-                    @csrf
-                    <button type="submit" class="tombol tombol-gelap w-full">Periksa integritas</button>
-                </form>
-                <form action="{{ route('admin.data-contoh') }}" method="post">
-                    @csrf
-                    <button type="submit" class="tombol tombol-garis w-full">Kembalikan data contoh</button>
-                </form>
+            <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                @if (Route::has('admin.integritas'))
+                    <form action="{{ route('admin.integritas') }}" method="post">
+                        @csrf
+                        <button type="submit" class="tombol tombol-gelap mt-5 w-full">Periksa integritas</button>
+                    </form>
+                @endif
+                @if (Route::has('admin.data-contoh'))
+                    <form action="{{ route('admin.data-contoh') }}" method="post">
+                        @csrf
+                        <button type="submit" class="tombol tombol-garis mt-5 w-full">Kembalikan data contoh</button>
+                    </form>
+                @endif
             </div>
         </section>
     </div>
