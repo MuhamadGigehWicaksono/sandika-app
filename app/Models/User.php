@@ -42,7 +42,7 @@ class User extends Authenticatable
 
     public function alias(): string
     {
-        return app(Alias::class)->untuk($this->id, $this->alias_versi);
+        return app(Alias::class)->untuk($this->id, $this->alias_versi ?? 1);
     }
 
     public function penandaPemilik(): string

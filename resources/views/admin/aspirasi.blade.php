@@ -63,8 +63,10 @@
                             @method('PATCH')
                             <label for="status-{{ data_get($butir, 'uuid') }}" class="sr-only">Status {{ data_get($butir, 'alias') }}</label>
                             <select id="status-{{ data_get($butir, 'uuid') }}" name="status" class="isian h-9 py-0 text-sm" data-kirim-otomatis>
+                                @php($statusSekarang = data_get($butir, 'status'))
                                 @foreach (['diterima', 'diproses', 'selesai'] as $pilihan)
-                                    <option value="{{ $pilihan }}" @selected(data_get($butir, 'status') === $pilihan)>{{ ucfirst($pilihan) }}</option>
+                                    @php($tidakSah = ($statusSekarang === 'diterima' && $pilihan === 'selesai') || ($statusSekarang === 'selesai' && $pilihan === 'diterima'))
+                                    <option value="{{ $pilihan }}" @selected($statusSekarang === $pilihan) @disabled($tidakSah)>{{ ucfirst($pilihan) }}</option>
                                 @endforeach
                             </select>
                         </form>

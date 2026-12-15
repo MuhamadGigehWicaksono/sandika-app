@@ -12,7 +12,13 @@
                 <span class="text-[13px] text-redup">{{ data_get($butir, 'waktu') }}</span>
             </header>
 
-            <p class="wrap-anywhere text-base leading-relaxed text-tinta">{{ data_get($butir, 'isi') }}</p>
+            <p class="wrap-anywhere text-base leading-relaxed text-tinta">
+                @if (data_get($butir, 'sekali_lihat'))
+                    <em class="text-redup">Pesan sekali lihat</em>
+                @else
+                    {{ data_get($butir, 'isi') }}
+                @endif
+            </p>
             <p class="mt-2 text-[13px] text-redup">{{ data_get($butir, 'alias') }} · {{ data_get($butir, 'kategori') }}</p>
 
             @if (Route::has('admin.moderasi.loloskan') || Route::has('admin.moderasi.hapus'))

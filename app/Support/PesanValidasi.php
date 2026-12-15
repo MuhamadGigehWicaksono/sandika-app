@@ -42,5 +42,9 @@ final class PesanValidasi
         'sensor_w' => 'Area sensor',
         'sensor_h' => 'Area sensor',
         'sekali_lihat' => 'Sekali lihat',
+        'kata' => 'Kata',
+        'tindakan' => 'Tindakan',
+        'status' => 'Status',
+        'alasan' => 'Alasan',
     ];
 }
