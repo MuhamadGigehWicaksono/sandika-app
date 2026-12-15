@@ -50,6 +50,7 @@ const labelNomor = () => {
         };
 
         formulir.querySelectorAll('[name="peran"]').forEach((radio) => radio.addEventListener('change', perbarui));
+        perbarui();
     });
 };
 
@@ -304,7 +305,10 @@ const sensorFoto = () => {
     };
 
     kotak.addEventListener('pointerdown', (peristiwa) => seret(peristiwa, 'geser'));
-    pegangan?.addEventListener('pointerdown', (peristiwa) => seret(peristiwa, 'ubah'));
+    pegangan?.addEventListener('pointerdown', (peristiwa) => {
+        peristiwa.stopPropagation();
+        seret(peristiwa, 'ubah');
+    });
 
     // Tombol panah memindahkan kotak, Shift + panah mengubah ukuran dari sudut kanan bawah.
     const arahPanah = {
