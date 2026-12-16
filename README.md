@@ -12,12 +12,12 @@
 
 ```text
 app/
-├── Http/Controllers/   # AuthController, AkunController, AspirasiController
+├── Http/Controllers/   # AuthController, AkunController, AspirasiController, PanelAdminController, LabController
 ├── Http/Middleware/    # HanyaAdmin, PastikanAktif
 ├── Mail/               # KodeSandi (reset kata sandi)
 ├── Models/             # User (alias & penanda pemilik via HKDF/HMAC)
 ├── Providers/          # Binding Kripto & Alias, View Composer
-├── Services/           # Kripto, Alias, Moderasi, Citra, AspirasiService
+├── Services/           # Kripto, Alias, Moderasi, Citra, AspirasiService, SekaliLihatService, AdminKeamananService
 └── Support/            # PesanValidasi
 database/
 ├── migrations/         # Skema tabel aplikasi
@@ -32,7 +32,7 @@ docs/
 └── layar/              # Referensi tangkapan layar (*.webp)
 routes/
 ├── web.php             # Pemilih mode pratinjau (config('app.pratinjau')) vs rute asli
-└── modul/              # auth.php, aspirasi.php, sementara.php, tampilan.php
+└── modul/              # auth.php, aspirasi.php, lab.php, admin.php, tampilan.php
 ```
 
 ## Menjalankan Secara Lokal
