@@ -8,7 +8,7 @@
 | Target | Prototipe fungsional yang berjalan mulus, bukan produk lengkap |
 | Kripto | Camellia-256-CTR + HMAC-SHA256 (encrypt-then-MAC), kunci berbeda tiap pesan |
 | Pengolahan citra | Perkecil, hapus metadata, sensor wajah, enkripsi piksel RGB, analisis histogram |
-| Teknologi | Laravel (PHP 8.2+), MySQL, Blade, ekstensi OpenSSL dan GD |
+| Teknologi | Laravel (PHP 8.3+), MySQL, Blade, ekstensi OpenSSL dan GD |
 | Prototipe UI/UX | <https://claude.ai/artifact/SEeSRbBseAWfy8SJkQWXRJ> (harus dibagikan pemiliknya dulu) |
 | Demo | Rabu, 9 Desember 2026, pukul 10.00 |
 
@@ -227,7 +227,7 @@ flowchart TB
 
 | Komponen | Pilihan | Alasan |
 |---|---|---|
-| Backend | Laravel, PHP 8.2+ | Sudah dipakai di alur awal kelompok; login, CSRF, dan validasi tersedia |
+| Backend | Laravel, PHP 8.3+ | Sudah dipakai di alur awal kelompok; login, CSRF, dan validasi tersedia |
 | Database | MySQL (XAMPP/Laragon). Cadangan: SQLite | Mudah di laptop; mendukung penguncian baris |
 | Tampilan | Blade + Tailwind atau Bootstrap | Cepat dibuat. Berkas CSS disimpan lokal agar bisa tanpa internet (N-05) |
 | Kripto | `openssl_encrypt()` dengan `camellia-256-ctr` | `Crypt` bawaan Laravel hanya mendukung AES |
@@ -920,19 +920,19 @@ flowchart LR
 
 **Masuk / Daftar** (F-01)
 
-![Layar masuk](gambar/01-masuk.png)
+![Layar masuk](layar/01-masuk-desktop.webp)
 
 Alias tampil sebelum masuk, dengan tombol "Acak lagi". Panel kiri memperlihatkan contoh kalimat dan ciphertext-nya.
 
 **Beranda** (F-03, F-05, F-14)
 
-![Layar beranda](gambar/02-beranda.png)
+![Layar beranda](layar/07-beranda-desktop.webp)
 
 Filter kategori, lencana status, dan foto yang sudah disensor. Tombol "Lihat sandinya" membalik kartu menjadi ciphertext. Pesan sekali lihat diberi peringatan sebelum dibuka.
 
 **Tulis aspirasi** (F-02, F-08, KP-01 sampai KP-05)
 
-![Layar tulis aspirasi](gambar/03-tulis.png)
+![Layar tulis aspirasi](layar/09-tulis-desktop.webp)
 
 Kiri untuk menulis. Kanan menampilkan ciphertext yang berubah saat mengetik, serta tahap foto **Asli → Disensor → Tersandi** dengan histogramnya. Di aplikasi asli, ciphertext di panel ini dihitung server lewat `POST /api/lab/teks` setelah pengguna berhenti mengetik sekitar 0,4 detik.
 
@@ -948,13 +948,13 @@ Tiga langkah status, dan label "Menunggu tinjauan admin" bila ditandai.
 
 **Aspirasi** (F-07)
 
-![Layar admin aspirasi](gambar/05-admin-aspirasi.png)
+![Layar admin aspirasi](layar/14-admin-aspirasi-desktop.webp)
 
 Empat angka ringkasan sekaligus menjadi filter. Status diubah langsung di baris. Pesan sekali lihat tidak menampilkan isinya.
 
 **Tinjau** (F-12)
 
-![Layar tinjau](gambar/06-admin-tinjau.png)
+![Layar tinjau](layar/15-admin-moderasi-desktop.webp)
 
 Alasan penandaan tampil di atas, dengan pilihan "Loloskan" atau "Hapus".
 
